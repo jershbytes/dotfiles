@@ -1,11 +1,6 @@
 DISABLE_AUTO_UPDATE="true"
 OMZ_LAZY_LOAD=true
 
-{{ if eq .chezmoi.os "darwin" -}}
-# Load Homebrew environment on macOS
-eval "$(/opt/homebrew/bin/brew shellenv)"
-{{- end }}
-
 # fpath setup (must run BEFORE oh-my-zsh runs compinit)
 fpath+=${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions/src
 
@@ -14,9 +9,6 @@ plugins=(
   mise
   aliases
   ansible
-  {{- if eq .chezmoi.os "darwin" }}
-  brew
-  {{- end }}
   bun
   chezmoi
   colored-man-pages
@@ -32,11 +24,9 @@ plugins=(
   vscode
   zsh-autosuggestions
   zsh-interactive-cd
-  {{- if eq .chezmoi.os "linux" }}
   archlinux
   systemd
   zoxide
-  {{- end }}
 )
 
 # Load Oh My Zsh Core
