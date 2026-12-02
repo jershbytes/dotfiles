@@ -19,7 +19,6 @@ plugins=(
   opentofu
   pip
   sudo
-  starship
   uv
   vscode
   zsh-autosuggestions
