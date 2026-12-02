@@ -3,6 +3,8 @@
 {{-   $osid = .chezmoi.osRelease.id -}}
 {{- end -}}
 
+encryption = "age"
+
 [data]
     osid = {{ $osid | quote }}
 
@@ -14,7 +16,6 @@
     autoCommit = true
     autoPush = true
 
-encryption = "age"
 [age]
     identities     = ["{{ .chezmoi.homeDir }}/.config/chezmoi/key.txt", "{{ .chezmoi.homeDir }}/.config/age/chezmoi-pq.txt"]
     recipientsFile = "{{ .chezmoi.homeDir }}/.config/age/chezmoi-recipients.txt"
