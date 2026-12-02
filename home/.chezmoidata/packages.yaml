@@ -28,7 +28,6 @@ packages:
     - element-desktop
     - ghostty
     - halloy
-    - joplin-desktop
     - signal-desktop
     - ttf-jetbrains-mono-nerd
     - ungoogled-chromium-bin
@@ -53,6 +52,7 @@ packages:
     - konsave
     - pokego
     - openlogi
+    - oh-my-pi
   flatpak:
     - dev.aunetx.deezer
     - org.cockpit_project.CockpitClient
