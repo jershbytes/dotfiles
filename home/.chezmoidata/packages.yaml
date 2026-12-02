@@ -53,6 +53,7 @@ packages:
     - pokego
     - openlogi
     - oh-my-pi
+    - oh-my-posh
   flatpak:
     - dev.aunetx.deezer
     - org.cockpit_project.CockpitClient

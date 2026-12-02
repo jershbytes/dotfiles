@@ -2,6 +2,12 @@
 # Keybindings
 # =========================================================
 
+# =========================================================
+# Prompt
+# =========================================================
+
+eval "$(oh-my-posh init zsh --config ~/.config/oh-my-posh/prompt.omp.json)"
+
 # Cursor shape per vi mode
 ZVM_INSERT_MODE_CURSOR=$ZVM_CURSOR_BEAM
 ZVM_NORMAL_MODE_CURSOR=$ZVM_CURSOR_BLOCK
