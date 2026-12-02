@@ -45,12 +45,12 @@ packages:
     - neovide
     - openbao
     - resvg
+    - vscodium
   system:
     - flatpak
     - rpi-imager
   aur:
     - konsave
-    - visual-studio-code-bin
     - pokego
     - openlogi
   flatpak:
