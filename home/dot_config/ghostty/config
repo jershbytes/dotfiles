@@ -5,7 +5,7 @@ font-size = 11
 
 # Window
 window-theme = ghostty
-theme = Atom
+theme = Monokai Pro Spectrum
 window-padding-x = 14
 window-padding-y = 14
 confirm-close-surface=false
