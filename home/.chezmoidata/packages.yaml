@@ -49,11 +49,13 @@ packages:
     - flatpak
     - rpi-imager
   aur:
+    - darkly-bin
     - konsave
     - pokego
     - openlogi
-    - oh-my-pi
+    - oh-my-pi-bin
     - oh-my-posh
+    - vicinae-bin
   flatpak:
     - dev.aunetx.deezer
     - org.cockpit_project.CockpitClient

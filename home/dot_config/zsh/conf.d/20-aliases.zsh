@@ -21,6 +21,7 @@ alias rmd='/bin/rm --recursive --force --verbose'
 # Editor
 alias vi='nvim'
 alias vim='nvim'
+alias code='codium'
 
 # Archives
 alias mktar='tar -cvf'
