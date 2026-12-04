@@ -5,26 +5,6 @@
 
 # Install
 
-## CachyOS
-
 ```bash
-sudo pacman -Syu --noconfirm paru zsh chezmoi
+sudo pacman -Syu --noconfirm paru zsh chezmoi && chezmoi init jershbytes
 ```
-
-## MacOS
-```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-brew install chezmoi git
-```
-
-
-## Apply Dotfiles
-
-```console
-$ chezmoi init jershbytes
-```
-
-> [!NOTE]
-Personal secrets are stored in [ProtonPass](https://proton.me/pass) and you'll
-need the [ProtonPass CLI](https://protonpass.github.io/pass-cli/) installed.
