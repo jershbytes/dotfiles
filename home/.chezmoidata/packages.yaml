@@ -53,7 +53,6 @@ packages:
     - konsave
     - pokego
     - openlogi
-    - oh-my-pi-bin
     - oh-my-posh
     - vicinae-bin
   flatpak:
