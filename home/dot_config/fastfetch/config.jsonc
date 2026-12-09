@@ -1,57 +1,67 @@
-// Inspired by microfetch
+//   _____ _____ _____ _____ _____ _____ _____ _____ _____ 
+//  |   __|  _  |   __|_   _|   __|   __|_   _|     |  |  |
+//  |   __|     |__   | | | |   __|   __| | | |   --|     |
+//  |__|  |__|__|_____| |_| |__|  |_____| |_| |_____|__|__|  ASCII-ART
+//
+//  by Bina
+
+ 
 {
     "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
     "logo": {
-        "type": "small"
-    },
-    "general": {
-        "detectVersion": false
-    },
-    "display": {
-        "separator": "  ",
-        "brightColor": false,
-        "key": {
-            "type": "both-2"
+        "source": "~/.local/share/fastfetch/ascii/cat.txt",
+        "padding": {
+            "top": 2,
+            "right": 6
         }
     },
+    "display": {
+        "separator": " •  "
+    },
     "modules": [
-        {
+	"break",
+	"break",
+	{
             "type": "title",
-            "format": "{user-name-colored}{#light_red}@{host-name-colored} {#}{cwd}"
+            "color": {
+                "user": "32",  // = color2
+                "at": "37",
+                "host": "32"
+            }
         },
+        "break",
         {
             "type": "os",
-            "key": "System       "
+            "key": "distribution   ",
+            "keyColor": "33",
         },
         {
             "type": "kernel",
-            "key": "Kernel       "
+            "key": "linux kernel   ",
+            "keyColor": "33",
         },
         {
             "type": "shell",
-            "key": "Shell        "
+            "key": "unix shell     ",
+            "keyColor": "33", 
         },
         {
-            "type": "uptime",
-            "key": "Uptime       "
+            "type": "terminal",
+            "key": "terminal       ",
+            "keyColor": "33", 
         },
         {
             "type": "wm",
-            "key": "Desktop      "
+            "format": "{} ({3})",
+            "key": "window manager ",
+            "keyColor": "33", 
         },
-        {
-            "type": "memory",
-            "key": "Memory       "
-        },
-        {
-            "type": "disk",
-            "key": "Storage (/)  ",
-            "folders": "/"
-        },
+        "break",
         {
             "type": "colors",
-            "key": "Colors       ",
-            "symbol": "circle"
-        }
+            "symbol": "circle",
+        },
+        "break",
+        "break",
     ]
 }
