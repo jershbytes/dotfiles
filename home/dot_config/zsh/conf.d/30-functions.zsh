@@ -148,3 +148,12 @@ show-repo() {
     fi
 }
 alias sr='show-repo'
+
+ginit() {
+  local template="${HOME}/.config/templates/.editorconfig"
+  git init "$@" || return 1
+  if [ -f "$template" ]; then
+    cp "$template" .editorconfig
+    git add .editorconfig
+  fi
+}
