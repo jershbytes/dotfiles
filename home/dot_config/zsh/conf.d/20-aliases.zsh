@@ -22,6 +22,7 @@ alias rmd='/bin/rm --recursive --force --verbose'
 alias vi='nvim'
 alias vim='nvim'
 alias code='codium'
+alias lg='lazygit'
 
 # Archives
 alias mktar='tar -cvf'
