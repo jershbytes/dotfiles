@@ -1,9 +1,114 @@
 #!/usr/bin/env bash
-# Call logger script
+# upgrade-and-clean.sh — upgrade system + flatpaks, then clean up (Arch / paru)
+# Usage: ./upgrade-and-clean.sh [--dry-run]
+
 . color-logger.bash
 
-info "Upgrading System..."
-yay -Syu --noconfirm
+set -u
+set -o pipefail
 
-info "Upgrading flatpaks..."
-flatpak upgrade
+DRY_RUN=0
+[[ ${1:-} == "--dry-run" ]] && DRY_RUN=1
+
+run() {
+  if ((DRY_RUN)); then
+    printf '  [dry-run] %s\n' "$*"
+  else
+    "$@"
+  fi
+}
+
+# Ask for sudo once, keep it alive for the whole run
+sudo -v || {
+  error "sudo authentication failed"
+  exit 1
+}
+while true; do
+  sudo -n true
+  sleep 60
+  kill -0 "$$" 2>/dev/null || exit
+done &
+SUDO_KEEPALIVE=$!
+trap 'kill "$SUDO_KEEPALIVE" 2>/dev/null' EXIT
+
+# ── Upgrade ──────────────────────────────────────────────────────────────
+info "Upgrading System..."
+if command -v paru >/dev/null; then
+    run paru -Syu --noconfirm
+    (( $? == 0 )) || warn "paru exited non-zero — continuing anyway"
+else
+    warn "paru not found, falling back to pacman (AUR will not be upgraded)"
+    run sudo pacman -Syu --noconfirm
+fi
+
+if command -v flatpak >/dev/null; then
+  info "Upgrading flatpaks..."
+  run flatpak upgrade -y
+else
+  warn "flatpak not installed, skipping"
+fi
+
+# ── Cleanup ──────────────────────────────────────────────────────────────
+info "Cleaning up..."
+
+# 1. True orphans: installed as deps, required by nothing, not even an optdepend
+info "Removing orphaned packages..."
+mapfile -t orphans < <(pacman -Qdttq 2>/dev/null)
+if ((${#orphans[@]})); then
+  printf '    %s\n' "${orphans[@]}"
+  run sudo pacman -Rns --noconfirm "${orphans[@]}"
+else
+  info "  none found"
+fi
+
+# 2. Trash old package versions from the pacman cache
+if command -v paccache >/dev/null; then
+  info "Trimming pacman cache (keeping 2 versions of each installed pkg)..."
+  run sudo paccache -rk2
+  info "Dropping all cached versions of uninstalled packages..."
+  run sudo paccache -ruk0
+else
+  warn "paccache missing (install pacman-contrib) — using pacman -Sc instead"
+  run sudo pacman -Sc --noconfirm
+fi
+
+# 3. paru's AUR build dirs (safe to nuke, rebuilt on demand)
+if [[ -d ~/.cache/paru ]]; then
+  info "Clearing paru AUR build cache..."
+  ((DRY_RUN)) || find ~/.cache/paru -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} +
+fi
+
+# 4. Unused flatpak runtimes / extensions
+if command -v flatpak >/dev/null; then
+  info "Removing unused flatpak runtimes..."
+  run flatpak uninstall --unused -y
+fi
+
+# 5. systemd journal
+info "Vacuuming systemd journal (14 days / 200M cap)..."
+run sudo journalctl --rotate
+run sudo journalctl --vacuum-time=2weeks
+run sudo journalctl --vacuum-size=200M
+
+# 6. Stale thumbnails older than 30 days
+info "Pruning old thumbnails..."
+((DRY_RUN)) || find ~/.cache/thumbnails -type f -atime +30 -delete 2>/dev/null
+
+# 7. Report only — never auto-merge these
+info "Checking for .pacnew / .pacsave files..."
+mapfile -t pending < <(pacdiff -o 2>/dev/null)
+if ((${#pending[@]})); then
+  warn "  ${#pending[@]} config file(s) need review — run 'sudo pacdiff'"
+  printf '    %s\n' "${pending[@]}"
+else
+  info "  none"
+fi
+
+# ── Post-flight ──────────────────────────────────────────────────────────
+if [[ ! -d /usr/lib/modules/$(uname -r) ]]; then
+  warn "Kernel was updated — reboot recommended"
+fi
+
+info "Done. Root filesystem usage:"
+df -h / | tail -1
+
