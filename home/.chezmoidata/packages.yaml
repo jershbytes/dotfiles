@@ -44,7 +44,7 @@ packages:
     - neovide
     - openbao
     - resvg
-    - vscodium
+    - visual-studio-code-bin
   system:
     - flatpak
     - rpi-imager
