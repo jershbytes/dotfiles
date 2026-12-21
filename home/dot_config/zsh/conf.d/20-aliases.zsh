@@ -39,7 +39,7 @@ alias cls='clear'
 # System
 alias ps='ps auxf'
 alias ping='ping -c 10'
-alias poweroff='shutdown now -P'
+alias bye='shutdown now -P'
 alias flush-dns='sudo systemd-resolve --flush-caches'
 alias show-ip='ip -br a'
 alias firefox='firefox &'
