@@ -157,3 +157,7 @@ ginit() {
     git add .editorconfig
   fi
 }
+
+ari() {
+  ansible-galaxy role init "$1" && tree -a "$1"
+}
