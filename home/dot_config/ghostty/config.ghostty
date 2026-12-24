@@ -1,0 +1,33 @@
+# Font
+font-family = "JetBrainsMono Nerd Font"
+font-style = Regular
+font-size = 11
+
+# Window
+theme = Monokai Pro Spectrum
+window-padding-x = 14
+window-padding-y = 14
+confirm-close-surface=false
+resize-overlay = never
+gtk-toolbar-style = flat
+clipboard-read = allow
+clipboard-write = allow
+copy-on-select = clipboard
+background-opacity  = 0.9
+
+# Cursor styling
+cursor-style = "block"
+cursor-style-blink = false
+
+# Cursor styling + SSH session terminfo
+# (all shell integration options must be passed together)
+shell-integration-features = no-cursor,ssh-env
+
+# Keyboard bindings
+keybind = shift+insert=paste_from_clipboard
+keybind = control+insert=copy_to_clipboard
+keybind = shift+enter=csi:13;2u # Send Shift+Enter as CSI-u so TUIs can distinguish it from Enter.
+keybind = alt+shift+enter=csi:13;4u # Legacy encoding sends Alt+Shift+Enter the same as Alt+Enter; send CSI-u so tmux can match M-S-Enter.
+
+# Slowdown mouse scrolling
+mouse-scroll-multiplier = 0.95
