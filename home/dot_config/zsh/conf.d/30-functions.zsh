@@ -161,3 +161,7 @@ ginit() {
 ari() {
   ansible-galaxy role init "$1" && tree -a "$1"
 }
+
+deezer() {
+    setsid -f ~/.local/bin/deezer-ghostty >/dev/null 2>&1
+}
