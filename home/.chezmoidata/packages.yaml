@@ -19,14 +19,12 @@ packages:
     - parui-git
     - ripgrep
     - tree
-    - vortix
     - wireguard-tools
     - yazi
     - zoxide
   desktop:
     - discord
     - element-desktop
-    - ghostty
     - halloy
     - signal-desktop
     - ttf-jetbrains-mono-nerd
