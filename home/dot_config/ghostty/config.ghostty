@@ -28,6 +28,7 @@ keybind = shift+insert=paste_from_clipboard
 keybind = control+insert=copy_to_clipboard
 keybind = shift+enter=csi:13;2u # Send Shift+Enter as CSI-u so TUIs can distinguish it from Enter.
 keybind = alt+shift+enter=csi:13;4u # Legacy encoding sends Alt+Shift+Enter the same as Alt+Enter; send CSI-u so tmux can match M-S-Enter.
+keybind = ctrl+shift+x=close_surface
 
 # Slowdown mouse scrolling
 mouse-scroll-multiplier = 0.95
