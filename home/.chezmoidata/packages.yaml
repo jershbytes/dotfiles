@@ -9,6 +9,7 @@ packages:
     - fd
     - fzf
     - ffmpeg
+    - ghostty
     - glow
     - gnupg
     - jq
