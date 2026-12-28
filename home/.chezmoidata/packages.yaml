@@ -42,7 +42,6 @@ packages:
     - neovide
     - openbao
     - resvg
-    - visual-studio-code-bin
   system:
     - flatpak
     - rpi-imager
@@ -53,7 +52,7 @@ packages:
     - openlogi
     - oh-my-posh
     - tatayoyoh-deezer-tui-bin
-    - vicinae-bin
+    - visual-studio-code-bin
   flatpak:
     - org.cockpit_project.CockpitClient
     - me.proton.Pass
