@@ -10,14 +10,13 @@ packages:
     - fzf
     - ffmpeg
     - ghostty
-    - glow
     - gnupg
     - jq
     - just
+    - leaf-markdown-viewer
     - libfido2
     - mise
     - poppler
-    - parui-git
     - ripgrep
     - tree
     - wireguard-tools
