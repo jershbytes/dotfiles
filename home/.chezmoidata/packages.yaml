@@ -25,10 +25,9 @@ packages:
   desktop:
     - discord
     - element-desktop
-    - halloy
+    - helium-browser-bin
     - signal-desktop
     - ttf-jetbrains-mono-nerd
-    - ungoogled-chromium-bin
     - yubikey-personalization-gui
   dev:
     - docker
