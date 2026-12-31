@@ -31,14 +31,14 @@ paru -S --needed --noconfirm {{ range .packages.aur -}}
 flatpak install {{ range .packages.flatpak -}}
 {{ . | quote }} {{ end }}
 
-{{ if eq .chezmoi.hostname "bigwoke" -}} 
-# Install bigwoke specific applications
+{{ if eq .chezmoi.hostname "umbreon" -}} 
+# Install umbreon specific applications
 sudo pacman -S --needed --noconfirm {{ range .packages.woke_pacman -}}
 {{ . | quote }} {{ end }}
 paru -S --needed --noconfirm {{ range .packages.woke_aur -}}
 {{ . | quote }} {{ end }}
 sudo systemctl enable --now input-remapper # enable input-remapper
-# End of install for bigwoke specific applications
+# End of install for umbreon specific applications
 
 {{ end -}}
 {{ end -}}
