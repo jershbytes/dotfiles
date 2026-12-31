@@ -47,9 +47,7 @@ packages:
   aur:
     - darkly-bin
     - konsave
-    - pokego
-    - openlogi
-    - oh-my-posh
+    - pokego-bin
     - tatayoyoh-deezer-tui-bin
     - visual-studio-code-bin
   flatpak:
