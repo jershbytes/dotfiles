@@ -13,7 +13,6 @@ packages:
     - gnupg
     - jq
     - just
-    - leaf-markdown-viewer
     - libfido2
     - mise
     - poppler
@@ -47,6 +46,7 @@ packages:
   aur:
     - darkly-bin
     - konsave
+    - leaf-markdown-viewer-bin
     - pokego-bin
     - tatayoyoh-deezer-tui-bin
     - visual-studio-code-bin
